@@ -1,0 +1,978 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family: "Hind Siliguri", sans-serif;
+
+    background: #f4e2c5;
+
+    color: #44251c;
+
+}
+
+
+/* ================================
+   HERO
+================================ */
+
+.hero {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    background: #8c3823;
+
+}
+
+
+/* BACKGROUND */
+
+.background-slider {
+
+    position: absolute;
+
+    inset: 0;
+
+}
+
+
+.slide {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-size: cover;
+
+    background-position: center;
+
+    opacity: 0;
+
+    transform: scale(1.02);
+
+    transition:
+        opacity 1.5s ease,
+        transform 7s ease;
+
+}
+
+
+.slide.active {
+
+    opacity: 1;
+
+    transform: scale(1.07);
+
+}
+
+
+/* IMPORTANT:
+   Much lighter overlay
+*/
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(60, 20, 10, 0.35) 0%,
+            rgba(80, 25, 12, 0.08) 47%,
+            rgba(50, 20, 10, 0.13) 100%
+        ),
+
+        linear-gradient(
+            to top,
+            rgba(40, 12, 5, 0.50) 0%,
+            transparent 45%
+        );
+
+}
+
+
+/* ================================
+   NAVIGATION
+================================ */
+
+.navbar {
+
+    position: relative;
+
+    z-index: 5;
+
+    width: min(94%, 1500px);
+
+    margin: auto;
+
+    padding-top: 28px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr auto 1fr;
+
+    align-items: center;
+
+}
+
+
+.logo {
+
+    font-size: 2.1rem;
+
+    color: #ffcf73;
+
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    gap: 45px;
+
+}
+
+
+.nav-links a {
+
+    color: #fff5e6;
+
+    text-decoration: none;
+
+    font-size: 1.05rem;
+
+    position: relative;
+
+}
+
+
+.nav-links a:hover {
+
+    color: #ffc864;
+
+}
+
+
+.active-link {
+
+    color: #ffc864 !important;
+
+}
+
+
+.active-link::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -12px;
+
+    width: 30px;
+
+    height: 2px;
+
+    transform: translateX(-50%);
+
+    background: #ffc864;
+
+}
+
+
+.music-button {
+
+    justify-self: end;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.55);
+
+    background:
+
+        rgba(100,25,15,.30);
+
+    backdrop-filter: blur(12px);
+
+    color: white;
+
+    border-radius: 50px;
+
+    padding: 12px 24px;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+
+    transition: .3s;
+
+}
+
+
+.music-button:hover {
+
+    background:
+        rgba(180,60,20,.55);
+
+    border-color: #ffc864;
+
+}
+
+
+/* ================================
+   SMALL HERO TITLE
+================================ */
+
+.hero-title {
+
+    position: absolute;
+
+    left: 6%;
+
+    top: 24%;
+
+    z-index: 4;
+
+    color: white;
+
+}
+
+
+.hero-title h1 {
+
+    font-size:
+        clamp(2.8rem, 5vw, 5.5rem);
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    text-shadow:
+        0 3px 18px rgba(0,0,0,.30);
+
+}
+
+
+.hero-title h1::after {
+
+    content: "";
+
+    display: block;
+
+    width: 160px;
+
+    height: 4px;
+
+    margin-top: 15px;
+
+    border-radius: 50%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #ffb335,
+            transparent
+        );
+
+}
+
+
+.hero-title p {
+
+    margin-top: 26px;
+
+    font-size: 1.25rem;
+
+    color: #fff1d0;
+
+}
+
+
+/* ================================
+   COUNTDOWN
+================================ */
+
+.countdown-panel {
+
+    position: absolute;
+
+    z-index: 5;
+
+    left: 5%;
+
+    bottom: 8%;
+
+    width: 510px;
+
+    padding: 24px 30px;
+
+    color: white;
+
+    border-radius: 22px;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.35);
+
+    background:
+
+        rgba(73, 22, 12, .55);
+
+    backdrop-filter: blur(14px);
+
+}
+
+
+.countdown-heading {
+
+    font-size: 1.15rem;
+
+    margin-bottom: 18px;
+
+}
+
+
+.countdown {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.time {
+
+    text-align: center;
+
+    min-width: 75px;
+
+}
+
+
+.time span {
+
+    display: block;
+
+    color: #ffc35a;
+
+    font-size: 2.3rem;
+
+    font-weight: 700;
+
+}
+
+
+.time small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: .95rem;
+
+}
+
+
+.divider {
+
+    width: 1px;
+
+    height: 58px;
+
+    background:
+        rgba(255,255,255,.30);
+
+}
+
+
+.pujo-date {
+
+    margin-top: 20px;
+
+    padding-top: 16px;
+
+    border-top:
+
+        1px solid
+        rgba(255,255,255,.15);
+
+    color: #ffe1a5;
+
+}
+
+
+/* ================================
+   SLIDER BUTTONS
+================================ */
+
+.slider-button {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 6;
+
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 50%;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.55);
+
+    background:
+
+        rgba(80,30,15,.25);
+
+    backdrop-filter: blur(8px);
+
+    color: white;
+
+    font-size: 2.4rem;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+.slider-button:hover {
+
+    background:
+
+        rgba(173,68,25,.60);
+
+    border-color:
+        #ffc55d;
+
+}
+
+
+.prev-button {
+
+    left: 2%;
+
+}
+
+
+.next-button {
+
+    right: 2%;
+
+}
+
+
+/* ================================
+   DOTS
+================================ */
+
+.slider-dots {
+
+    position: absolute;
+
+    z-index: 6;
+
+    bottom: 3%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    gap: 11px;
+
+}
+
+
+.dot {
+
+    width: 11px;
+
+    height: 11px;
+
+    border-radius: 50%;
+
+    border:
+
+        1px solid white;
+
+    background: transparent;
+
+    cursor: pointer;
+
+}
+
+
+.active-dot {
+
+    background: #ffc45a;
+
+    border-color: #ffc45a;
+
+}
+
+
+/* ================================
+   GENERAL SECTIONS
+================================ */
+
+.content-section,
+.gallery-section,
+.music-section {
+
+    padding:
+        100px 6%;
+
+}
+
+
+.section-label {
+
+    color: #a94b32;
+
+    letter-spacing: 4px;
+
+    font-size: .75rem;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+
+.content-section h2,
+.gallery-section h2,
+.music-section h2 {
+
+    font-size:
+        clamp(2rem, 4vw, 3.2rem);
+
+    color: #6e291d;
+
+    margin-bottom: 45px;
+
+}
+
+
+/* ================================
+   PUJO DAYS
+================================ */
+
+.content-section {
+
+    background:
+        #f5e6cc;
+
+}
+
+
+.pujo-days-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap: 18px;
+
+}
+
+
+.day-card {
+
+    background:
+        #fff4df;
+
+    border:
+
+        1px solid
+        rgba(140,62,38,.20);
+
+    padding:
+        34px 20px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    transition: .3s;
+
+}
+
+
+.day-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        #ad4b31;
+
+}
+
+
+.day-card span {
+
+    color: #ae5336;
+
+    font-weight: 600;
+
+}
+
+
+.day-card h3 {
+
+    font-size: 2rem;
+
+    margin-top: 10px;
+
+    color: #72261d;
+
+}
+
+
+.day-card p {
+
+    color: #8d6557;
+
+}
+
+
+/* ================================
+   GALLERY
+================================ */
+
+.gallery-section {
+
+    background:
+        #ead3ae;
+
+}
+
+
+.gallery-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr;
+
+    grid-auto-rows:
+        260px;
+
+    gap: 15px;
+
+}
+
+
+.gallery-grid img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    transition:
+        transform .5s ease;
+
+}
+
+
+.gallery-grid img:hover {
+
+    transform: scale(1.02);
+
+}
+
+
+.gallery-grid img:first-child {
+
+    grid-row:
+        span 2;
+
+}
+
+
+/* ================================
+   MUSIC
+================================ */
+
+.music-section {
+
+    background:
+        #f8ead5;
+
+    text-align: center;
+
+}
+
+
+.music-description {
+
+    margin-top: -30px;
+
+    margin-bottom: 35px;
+
+    color: #795345;
+
+}
+
+
+.spotify-player {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+
+    padding:
+        55px 20px;
+
+    text-align: center;
+
+    background:
+        #7a2b1f;
+
+    color:
+        #ffeed2;
+
+}
+
+
+footer h3 {
+
+    font-size: 2rem;
+
+}
+
+
+footer p {
+
+    margin-top: 7px;
+
+    color:
+        #e9c39b;
+
+}
+
+
+/* ================================
+   TABLET / MOBILE
+================================ */
+
+@media(max-width: 900px) {
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+
+    .navbar {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+
+    .hero-title {
+
+        left: 8%;
+
+        top: 20%;
+
+    }
+
+
+    .countdown-panel {
+
+        left: 5%;
+
+        right: 5%;
+
+        width: auto;
+
+    }
+
+
+    .pujo-days-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+
+    .gallery-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+
+@media(max-width: 600px) {
+
+    .hero {
+
+        min-height: 800px;
+
+    }
+
+
+    .navbar {
+
+        padding-top: 18px;
+
+    }
+
+
+    .music-button {
+
+        padding:
+            9px 14px;
+
+        font-size: .85rem;
+
+    }
+
+
+    .hero-title {
+
+        top: 17%;
+
+    }
+
+
+    .hero-title h1 {
+
+        font-size: 3.1rem;
+
+    }
+
+
+    .hero-title p {
+
+        font-size: 1rem;
+
+    }
+
+
+    .countdown-panel {
+
+        padding:
+            20px 15px;
+
+        bottom: 9%;
+
+    }
+
+
+    .time {
+
+        min-width: auto;
+
+    }
+
+
+    .time span {
+
+        font-size:
+            1.8rem;
+
+    }
+
+
+    .divider {
+
+        height: 45px;
+
+    }
+
+
+    .slider-button {
+
+        width: 42px;
+
+        height: 42px;
+
+    }
+
+
+    .pujo-days-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .gallery-grid {
+
+        display: block;
+
+    }
+
+
+    .gallery-grid img {
+
+        height: 240px;
+
+        margin-bottom: 12px;
+
+    }
+
+}
